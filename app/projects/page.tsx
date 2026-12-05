@@ -1,8 +1,22 @@
+import Link from "next/link";
+import { projects } from "@/app/lib/project";
+
 export default function ProjectsPage() {
   return (
-    <main>
-      <h1>Projects</h1>
-      <p>My projects will appear here.</p>
+    <main className="p-8">
+      <h1 className="text-2xl font-bold">Projects</h1>
+      <ul className="mt-4 space-y-2">
+        {projects.map((project) => (
+          <li key={project.lay}>
+            <Link
+              href={`/project/${project.lay}`}
+              className="underline"
+            >
+              {project.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
